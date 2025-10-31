@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bite n Joy Foods - Premium Indian sweets, namkeen & snacks. Freshly made traditional delicacies with home delivery and bulk order options.">
+    <title>Bite n Joy Foods | Premium Indian Sweets & Namkeen</title>
+    
+    <!-- Schema Markup for Local SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FoodEstablishment",
+      "name": "Bite n Joy Foods",
+      "description": "Premium Indian sweets, namkeen and snacks with home delivery and bulk order options",
+      "url": "https://www.bitenjoyfoods.com",
+      "telephone": "+91-9876543210",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Sweet Street, Food District",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400001",
+        "addressCountry": "IN"
+      },
+      "openingHours": "Mo-Su 09:00-21:00",
+      "servesCuisine": "Indian",
+      "priceRange": "₹₹",
+      "hasMenu": "https://www.bitenjoyfoods.com/shop",
+      "sameAs": [
+        "https://www.facebook.com/bitenjoyfoods",
+        "https://www.instagram.com/bitenjoyfoods"
+      ]
+    }
+    </script>
+    
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --saffron: #FF9933;
+            --gold: #FFD700;
+            --cream: #FFF8E7;
+            --dark-brown: #5D4037;
+            --light-brown: #8D6E63;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --error: #e74c3c;
+            --success: #2ecc71;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--cream);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--saffron);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-brown);
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--saffron);
+            margin: 10px auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--saffron);
+            margin-left: 10px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark-brown);
+        }
+        
+        nav ul {
+            display: flex;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--saffron);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .auth-btn {
+            margin-left: 15px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .login-btn {
+            background: transparent;
+            border: 1px solid var(--saffron);
+            color: var(--saffron);
+        }
+        
+        .login-btn:hover {
+            background-color: var(--saffron);
+            color: var(--white);
+        }
+        
+        .register-btn {
+            background-color: var(--saffron);
+            color: var(--white);
+            border: 1px solid var(--saffron);
+        }
+        
+        .register-btn:hover {
+            background-color: var(--dark-brown);
+            border-color: var(--dark-brown);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            margin-left: 15px;
+        }
+        
+        .user-name {
+            margin-right: 10px;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--light-brown);
+            color: var(--light-brown);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background-color: var(--light-brown);
+            color: var(--white);
+        }
+        
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--saffron);
+            color: var(--white);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1566474591190-88d7879366d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            height: 200px;
+            background-color: var(--light-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        .category-content {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            padding: 80px 0;
+            background-color: var(--cream);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: var(--light-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--saffron);
+            margin: 10px 0;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--saffron);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--dark-brown);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            height: 400px;
+            background-color: var(--light-brown);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        .about-text h3 {
+            margin-bottom: 20px;
+            color: var(--saffron);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--cream);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-brown);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--saffron);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Authentication Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .auth-modal {
+            background-color: var(--white);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .auth-modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--dark-brown);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .form-toggle {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .toggle-btn.active {
+            color: var(--saffron);
+        }
+        
+        .toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--saffron);
+        }
+        
+        .form {
+            display: none;
+        }
+        
+        .form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--saffron);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .modal-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--saffron);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .modal-btn:hover {
+            background-color: var(--dark-brown);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-light);
+        }
+        
+        .form-footer a {
+            color: var(--saffron);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .message {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+            display: block;
+        }
+        
+        .message.success {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            display: block;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                height: 250px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">BnJ</div>
+                <h1>Bite n Joy Foods</h1>
+            </div>
+            <div class="mobile-menu">☰</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#bulk-orders">Bulk Orders</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <span class="user-name" id="user-name">Priya Sharma</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+                <button class="auth-btn login-btn" id="login-btn">Login</button>
+                <button class="auth-btn register-btn" id="register-btn">Register</button>
+                <div class="cart-icon">
+                    <a href="#cart">🛒 <span class="cart-count">0</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Authentic Indian Sweets & Namkeen</h2>
+            <p>Freshly made traditional delicacies delivered to your doorstep. Experience the taste of India with Bite n Joy Foods.</p>
+            <a href="#shop" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Our Categories</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-img">Sweets Collection</div>
+                    <div class="category-content">
+                        <h3>Traditional Sweets</h3>
+                        <p>Gulab Jamun, Rasgulla, Barfi, Jalebi and more</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">Namkeen Collection</div>
+                    <div class="category-content">
+                        <h3>Savory Snacks</h3>
+                        <p>Mathri, Chakli, Samosa, Mixture and more</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">Festive Specials</div>
+                    <div class="category-content">
+                        <h3>Festive Collection</h3>
+                        <p>Special sweets and snacks for Diwali, Holi, and other festivals</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">Sugar-Free Options</div>
+                    <div class="category-content">
+                        <h3>Healthy Alternatives</h3>
+                        <p>Delicious sugar-free sweets for health-conscious customers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">Gulab Jamun</div>
+                    <div class="product-content">
+                        <h3>Gulab Jamun</h3>
+                        <p class="product-price">₹280/kg</p>
+                        <p>Soft, spongy milk balls soaked in sweet rose-flavored syrup</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">Kaju Katli</div>
+                    <div class="product-content">
+                        <h3>Kaju Katli</h3>
+                        <p class="product-price">₹650/kg</p>
+                        <p>Thin, diamond-shaped cashew fudge with silver leaf garnish</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">Mathri</div>
+                    <div class="product-content">
+                        <h3>Mathri</h3>
+                        <p class="product-price">₹320/kg</p>
+                        <p>Crispy, flaky savory biscuits perfect with tea or as a snack</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">Besan Ladoo</div>
+                    <div class="product-content">
+                        <h3>Besan Ladoo</h3>
+                        <p class="product-price">₹450/kg</p>
+                        <p>Sweet gram flour balls with ghee, sugar, and cardamom</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="about-content">
+                <div class="about-img">Our Kitchen</div>
+                <div class="about-text">
+                    <h3>Traditional Recipes, Modern Standards</h3>
+                    <p>Bite n Joy Foods was founded with a simple mission: to bring the authentic taste of traditional Indian sweets and namkeen to modern households while maintaining the highest standards of hygiene and quality.</p>
+                    <p>Our recipes have been passed down through generations, perfected over time to deliver the perfect balance of flavors that evoke nostalgia and create new memories.</p>
+                    <p>We use only the finest ingredients, prepare everything in our state-of-the-art hygienic kitchen, and deliver fresh products directly to your doorstep.</p>
+                    <a href="#about" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The best Gulab Jamun I've had outside of my grandmother's kitchen! Bite n Joy never disappoints."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">PS</div>
+                        <div>
+                            <h4>Priya Sharma</h4>
+                            <p>Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Ordered in bulk for our office Diwali party. The sweets were fresh, delicious, and delivered on time."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">RK</div>
+                        <div>
+                            <h4>Rahul Kapoor</h4>
+                            <p>Corporate Client</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Their sugar-free options are a blessing! I can enjoy traditional sweets without worrying about my sugar levels."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">AM</div>
+                        <div>
+                            <h4>Anita Mehta</h4>
+                            <p>Health-Conscious Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bite n Joy Foods</h3>
+                    <p>Authentic Indian sweets, namkeen, and snacks made with traditional recipes and delivered fresh to your doorstep.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#bulk-orders">Bulk Orders</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#shipping">Shipping & Delivery</a></li>
+                        <li><a href="#returns">Returns & Refunds</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>📞 +91-9876543210</li>
+                        <li>✉️ info@bitenjoyfoods.com</li>
+                        <li>📍 123 Sweet Street, Food District, Mumbai - 400001</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Bite n Joy Foods. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="auth-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Welcome to Bite n Joy Foods</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-toggle">
+                    <button class="toggle-btn active" data-form="login">Login</button>
+                    <button class="toggle-btn" data-form="register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="form active">
+                    <div id="login-message" class="message"></div>
+                    
+                    <div class="form-group">
+                        <label for="login-phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="login-phone" class="form-input" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">Password</label>
+                        <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="modal-btn">Login</button>
+                    
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" class="switch-form" data-form="register">Register here</a></p>
+                    </div>
+                </form>
+                
+                <!-- Registration Form -->
+                <form id="register-form" class="form">
+                    <div id="register-message" class="message"></div>
+                    
+                    <div class="form-group">
+                        <label for="register-name" class="form-label">Full Name</label>
+                        <input type="text" id="register-name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="register-phone" class="form-input" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email" class="form-label">Email Address (Optional)</label>
+                        <input type="email" id="register-email" class="form-input" placeholder="Enter your email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-address" class="form-label">Delivery Address</label>
+                        <textarea id="register-address" class="form-input" rows="3" placeholder="Enter your complete delivery address" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-city" class="form-label">City</label>
+                            <input type="text" id="register-city" class="form-input" placeholder="Enter your city" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-pincode" class="form-label">Pincode</label>
+                            <input type="text" id="register-pincode" class="form-input" placeholder="Pincode" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password" class="form-label">Password</label>
+                        <input type="password" id="register-password" class="form-input" placeholder="Create a password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password" class="form-label">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" class="form-input" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <button type="submit" class="modal-btn">Create Account</button>
+                    
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" class="switch-form" data-form="login">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919876543210?text=Hi%20Bite%20n%20Joy%20Foods,%20I%20would%20like%20to%20place%20an%20order" class="whatsapp-btn" target="_blank">💬</a>
+
+    <script>
+        // User Authentication State
+        let currentUser = null;
+        
+        // Check if user is logged in (in a real app, this would check localStorage or a session)
+        function checkAuthStatus() {
+            const savedUser = localStorage.getItem('biteNJoyUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateAuthUI();
+            }
+        }
+        
+        // Update UI based on authentication status
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('login-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const userMenu = document.getElementById('user-menu');
+            const userName = document.getElementById('user-name');
+            
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userMenu.style.display = 'flex';
+                userName.textContent = currentUser.name;
+            } else {
+                loginBtn.style.display = 'inline-block';
+                registerBtn.style.display = 'inline-block';
+                userMenu.style.display = 'none';
+            }
+        }
+        
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Add to Cart Functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                let count = parseInt(document.querySelector('.cart-count').textContent);
+                document.querySelector('.cart-count').textContent = count + 1;
+                
+                // Show confirmation
+                alert('Product added to cart!');
+            });
+        });
+        
+        // Authentication Modal Functionality
+        const authModal = document.getElementById('auth-modal');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const closeModal = document.getElementById('close-modal');
+        const logoutBtn = document.getElementById('logout-btn');
+        
+        // Open modal for login
+        loginBtn.addEventListener('click', function() {
+            authModal.classList.add('active');
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.getAttribute('data-form') === 'login') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.form').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById('login-form').classList.add('active');
+        });
+        
+        // Open modal for registration
+        registerBtn.addEventListener('click', function() {
+            authModal.classList.add('active');
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.getAttribute('data-form') === 'register') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.form').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById('register-form').classList.add('active');
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            authModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        authModal.addEventListener('click', function(e) {
+            if (e.target === authModal) {
+                authModal.classList.remove('active');
+            }
+        });
+        
+        // Form Toggle Functionality
+        document.querySelectorAll('.toggle-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active state of toggle buttons
+                document.querySelectorAll('.toggle-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show the selected form
+                const formId = this.getAttribute('data-form');
+                document.querySelectorAll('.form').forEach(form => {
+                    form.classList.remove('active');
+                });
+                document.getElementById(`${formId}-form`).classList.add('active');
+            });
+        });
+        
+        // Switch form links
+        document.querySelectorAll('.switch-form').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const formId = this.getAttribute('data-form');
+                
+                // Update toggle buttons
+                document.querySelectorAll('.toggle-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if(btn.getAttribute('data-form') === formId) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Show the selected form
+                document.querySelectorAll('.form').forEach(form => {
+                    form.classList.remove('active');
+                });
+                document.getElementById(`${formId}-form`).classList.add('active');
+            });
+        });
+        
+        // Registration Form Validation
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const phone = document.getElementById('register-phone').value;
+            const email = document.getElementById('register-email').value;
+            const address = document.getElementById('register-address').value;
+            const city = document.getElementById('register-city').value;
+            const pincode = document.getElementById('register-pincode').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            const messageEl = document.getElementById('register-message');
+            
+            // Basic validation
+            if (password !== confirmPassword) {
+                showMessage(messageEl, 'Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage(messageEl, 'Password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            if (!isValidPhone(phone)) {
+                showMessage(messageEl, 'Please enter a valid 10-digit phone number', 'error');
+                return;
+            }
+            
+            // Create user object
+            const user = {
+                name,
+                phone,
+                email,
+                address,
+                city,
+                pincode
+            };
+            
+            // Save user to localStorage (in a real app, this would be sent to a server)
+            localStorage.setItem('biteNJoyUser', JSON.stringify(user));
+            currentUser = user;
+            
+            // Show success message
+            showMessage(messageEl, 'Account created successfully!', 'success');
+            
+            // Close modal and update UI after delay
+            setTimeout(() => {
+                authModal.classList.remove('active');
+                updateAuthUI();
+                this.reset();
+            }, 1500);
+        });
+        
+        // Login Form Validation
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('login-phone').value;
+            const password = document.getElementById('login-password').value;
+            
+            const messageEl = document.getElementById('login-message');
+            
+            // Basic validation
+            if (!isValidPhone(phone)) {
+                showMessage(messageEl, 'Please enter a valid phone number', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage(messageEl, 'Password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            // In a real application, you would authenticate with server here
+            // For demo purposes, we'll check if user exists in localStorage
+            const savedUser = localStorage.getItem('biteNJoyUser');
+            
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                if (user.phone === phone) {
+                    // Simulate successful login
+                    currentUser = user;
+                    showMessage(messageEl, 'Login successful!', 'success');
+                    
+                    setTimeout(() => {
+                        authModal.classList.remove('active');
+                        updateAuthUI();
+                        this.reset();
+                    }, 1000);
+                } else {
+                    showMessage(messageEl, 'Invalid phone number or password', 'error');
+                }
+            } else {
+                showMessage(messageEl, 'No account found with this phone number', 'error');
+            }
+        });
+        
+        // Logout functionality
+        logoutBtn.addEventListener('click', function() {
+            currentUser = null;
+            localStorage.removeItem('biteNJoyUser');
+            updateAuthUI();
+        });
+        
+        // Helper function to show messages
+        function showMessage(element, text, type) {
+            element.textContent = text;
+            element.className = `message ${type}`;
+            
+            // Clear message after 5 seconds
+            setTimeout(() => {
+                element.className = 'message';
+            }, 5000);
+        }
+        
+        // Basic phone validation
+        function isValidPhone(phone) {
+            const phoneRegex = /^[6-9]\d{9}$/;
+            return phoneRegex.test(phone.replace(/\D/g, ''));
+        }
+        
+        // Format phone number as user types
+        document.getElementById('register-phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+        
+        document.getElementById('login-phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+        
+        // Initialize authentication status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+        });
+    </script>
+</body>
+</html>
